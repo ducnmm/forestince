@@ -1,8 +1,8 @@
-import { Button, Card, Space, Table } from 'antd'
+import { Button, Card, Empty, Space, Table } from 'antd'
 import type { ColumnsType } from 'antd/es/table'
-import type { BookingRequest } from '../../domain/models'
-import { formatDate, toStatusLabel } from '../../utils/format'
-import { Badge } from '../ui/Badge'
+import type { BookingRequest } from '@/domain/models'
+import { formatDate, toStatusLabel } from '@/utils/format'
+import { Badge } from '@/components/ui/Badge'
 
 interface RequestBoardProps {
   requests: BookingRequest[]
@@ -19,7 +19,7 @@ export const RequestBoard = ({ requests, busyMap, onDecision }: RequestBoardProp
       render: (id: string, record: BookingRequest) => (
         <div>
           <strong>{id}</strong>
-          <div style={{ color: '#6f7f98', fontSize: 12 }}>{record.company}</div>
+          <div style={{ color: 'var(--color-text-secondary)', fontSize: 12 }}>{record.company}</div>
         </div>
       ),
     },
@@ -29,7 +29,7 @@ export const RequestBoard = ({ requests, busyMap, onDecision }: RequestBoardProp
       render: (_: unknown, record: BookingRequest) => (
         <div>
           <div>{formatDate(record.eventDate)}</div>
-          <div style={{ color: '#6f7f98', fontSize: 12 }}>{record.durationHours}h slot</div>
+          <div style={{ color: 'var(--color-text-secondary)', fontSize: 12 }}>{record.durationHours}h slot</div>
         </div>
       ),
     },
@@ -37,6 +37,7 @@ export const RequestBoard = ({ requests, busyMap, onDecision }: RequestBoardProp
       title: 'Attendees',
       dataIndex: 'attendees',
       key: 'attendees',
+      align: 'center',
     },
     {
       title: 'Purpose',
@@ -71,8 +72,8 @@ export const RequestBoard = ({ requests, busyMap, onDecision }: RequestBoardProp
               size="small"
               type="primary"
               style={{
-                background: disabled ? undefined : '#def3e2',
-                color: disabled ? undefined : '#198a3a',
+                background: disabled ? undefined : 'var(--color-success-bg)',
+                color: disabled ? undefined : 'var(--color-primary)',
                 borderColor: 'transparent',
                 fontWeight: 700,
               }}
@@ -86,7 +87,7 @@ export const RequestBoard = ({ requests, busyMap, onDecision }: RequestBoardProp
               size="small"
               danger
               style={{
-                background: disabled ? undefined : '#fde4e1',
+                background: disabled ? undefined : 'var(--color-danger-bg)',
                 borderColor: 'transparent',
                 fontWeight: 700,
               }}
@@ -103,18 +104,26 @@ export const RequestBoard = ({ requests, busyMap, onDecision }: RequestBoardProp
 
   return (
     <Card
+      className="animate-slide-up"
       title="Booking Requests"
-      extra={<span style={{ color: '#7b879b', fontSize: 13 }}>{requests.length} records shown</span>}
+      extra={<span style={{ color: 'var(--color-text-muted)', fontSize: 13 }}>{requests.length} records shown</span>}
       styles={{ body: { padding: 0 } }}
     >
-      <Table
-        dataSource={requests}
-        columns={columns}
-        rowKey="id"
-        pagination={false}
-        size="middle"
-        scroll={{ x: 720 }}
-      />
+      {requests.length === 0 ? (
+        <Empty
+          description="No requests match your filters"
+          style={{ padding: '48px 0' }}
+        />
+      ) : (
+        <Table
+          dataSource={requests}
+          columns={columns}
+          rowKey="id"
+          pagination={false}
+          size="middle"
+          scroll={{ x: 720 }}
+        />
+      )}
     </Card>
   )
 }

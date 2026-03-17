@@ -4,7 +4,7 @@ import type {
   Facility,
   FacilityUsage,
   RecentBooking,
-} from '../domain/models'
+} from '@/domain/models'
 import {
   bookingSeed,
   facilitiesSeed,

@@ -6,7 +6,14 @@ import { ConfigProvider } from 'antd'
 import './index.css'
 import App from './App.tsx'
 
-const queryClient = new QueryClient()
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 30_000,
+      retry: 1,
+    },
+  },
+})
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -15,7 +22,7 @@ createRoot(document.getElementById('root')!).render(
         theme={{
           token: {
             colorPrimary: '#22923d',
-            fontFamily: "'Plus Jakarta Sans', sans-serif",
+            fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
             borderRadius: 10,
             colorBgContainer: '#ffffff',
           },

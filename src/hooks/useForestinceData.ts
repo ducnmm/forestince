@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { dashboardService } from '../services/dashboardService'
-import type { BookingFilter } from '../domain/models'
+import { dashboardService } from '@/services/dashboardService'
+import type { BookingFilter } from '@/domain/models'
 
 const defaultFilter: BookingFilter = {
   search: '',

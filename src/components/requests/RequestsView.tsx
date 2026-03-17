@@ -1,5 +1,5 @@
 import { Space } from 'antd'
-import type { BookingFilter, BookingRequest } from '../../domain/models'
+import type { BookingFilter, BookingRequest } from '@/domain/models'
 import { RequestBoard } from './RequestBoard'
 import { RequestFilters } from './RequestFilters'
 

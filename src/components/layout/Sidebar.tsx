@@ -14,9 +14,11 @@ import {
 const { Sider } = Layout
 const { Text, Title } = Typography
 
+type View = 'dashboard' | 'requests' | 'reports'
+
 interface SidebarProps {
-  activeView: 'dashboard' | 'requests'
-  onSelectView: (view: 'dashboard' | 'requests') => void
+  activeView: View
+  onSelectView: (view: View) => void
 }
 
 const iconWrap = (Icon: React.FC<{ size?: number; strokeWidth?: number }>) => (
@@ -32,17 +34,23 @@ const menuItems: MenuProps['items'] = [
   { key: 'reports', icon: iconWrap(BarChart3), label: 'Reports' },
 ]
 
-const targetMap: Record<string, 'dashboard' | 'requests' | null> = {
+const targetMap: Record<string, View | null> = {
   dashboard: 'dashboard',
   facilities: null,
   rules: null,
   layers: null,
   users: null,
-  reports: 'requests',
+  reports: 'reports',
+}
+
+const viewToMenuKey: Record<View, string> = {
+  dashboard: 'dashboard',
+  requests: 'dashboard',
+  reports: 'reports',
 }
 
 export const Sidebar = ({ activeView, onSelectView }: SidebarProps) => {
-  const selectedKey = activeView === 'requests' ? 'reports' : 'dashboard'
+  const selectedKey = viewToMenuKey[activeView]
 
   const handleClick: MenuProps['onClick'] = ({ key }) => {
     const target = targetMap[key]
@@ -59,43 +67,45 @@ export const Sidebar = ({ activeView, onSelectView }: SidebarProps) => {
       breakpoint="lg"
       collapsedWidth={0}
       style={{
-        background: 'linear-gradient(180deg, #0c1d47 0%, #09173b 100%)',
+        background: 'linear-gradient(180deg, var(--color-sidebar-start) 0%, var(--color-sidebar-end) 100%)',
         minHeight: '100%',
       }}
       trigger={null}
     >
+      {/* ── Brand ─────────────────────────────── */}
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
           gap: 10,
-          padding: '20px 16px 22px',
+          padding: '22px 18px 24px',
           borderBottom: '1px solid rgba(255,255,255,0.08)',
         }}
       >
         <span
           style={{
-            width: 36,
-            height: 36,
-            borderRadius: 10,
+            width: 38,
+            height: 38,
+            borderRadius: 'var(--radius-md)',
             display: 'grid',
             placeItems: 'center',
             color: '#e7ffee',
-            background: 'linear-gradient(160deg, #2b9d40, #197936)',
+            background: `linear-gradient(160deg, var(--color-primary-light), var(--color-primary-dark))`,
           }}
         >
-          <TreePine size={16} strokeWidth={2.2} />
+          <TreePine size={17} strokeWidth={2.2} />
         </span>
         <div>
-          <Title level={4} style={{ margin: 0, color: '#dbe4ff', fontWeight: 700 }}>
+          <Title level={4} style={{ margin: 0, color: '#dbe4ff', fontWeight: 800, letterSpacing: '-0.01em' }}>
             Forestince
           </Title>
-          <Text style={{ color: 'rgba(218,229,255,0.72)', fontSize: 13 }}>
+          <Text style={{ color: 'var(--color-sidebar-text)', fontSize: 13 }}>
             Nature Campus Admin
           </Text>
         </div>
       </div>
 
+      {/* ── Main Menu ─────────────────────────── */}
       <Menu
         theme="dark"
         mode="inline"
@@ -109,7 +119,15 @@ export const Sidebar = ({ activeView, onSelectView }: SidebarProps) => {
         }}
       />
 
-      <div style={{ marginTop: 'auto', padding: '0 16px 16px', position: 'absolute', bottom: 0, left: 0, right: 0 }}>
+      {/* ── Bottom Settings ───────────────────── */}
+      <div style={{
+        position: 'absolute',
+        bottom: 0,
+        left: 0,
+        right: 0,
+        padding: '0 16px 16px',
+        borderTop: '1px solid rgba(255,255,255,0.06)',
+      }}>
         <Menu
           theme="dark"
           mode="inline"

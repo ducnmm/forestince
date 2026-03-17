@@ -70,3 +70,34 @@ export interface BookingFilter {
   priority: 'all' | RequestPriority
   status: 'all' | BookingStatus
 }
+
+/* ── Reports ──────────────────────────────────── */
+
+export interface MonthlyRevenue {
+  month: string
+  revenue: number
+  bookings: number
+}
+
+export interface FacilityReport {
+  facilityId: string
+  facilityName: string
+  zone: string
+  totalBookings: number
+  revenue: number
+  avgUtilization: number
+  damageIncidents: number
+}
+
+export interface ReportSummary {
+  totalRevenue: number
+  revenueChange: number
+  totalBookings: number
+  bookingsChange: number
+  avgUtilization: number
+  utilizationChange: number
+  damageIncidents: number
+  monthlyRevenue: MonthlyRevenue[]
+  facilityReports: FacilityReport[]
+}
+

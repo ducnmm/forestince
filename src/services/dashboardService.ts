@@ -1,12 +1,13 @@
-import { bookingRepository } from '../data/bookingRepository'
+import { bookingRepository } from '@/data/bookingRepository'
 import type {
   BookingFilter,
   BookingRequest,
   DashboardMetric,
   DashboardSnapshot,
-} from '../domain/models'
+} from '@/domain/models'
 
 const buildMetrics = (): DashboardMetric[] => {
+
   return [
     {
       id: 'total-bookings',

@@ -1,8 +1,8 @@
 import { Row, Col } from 'antd'
-import type { DashboardSnapshot } from '../../domain/models'
+import type { DashboardSnapshot } from '@/domain/models'
 import { RecentBookingsPanel } from './RecentBookingsPanel'
 import { FacilityUsagePanel } from './FacilityUsagePanel'
-import { MetricCard } from '../ui/MetricCard'
+import { MetricCard } from '@/components/ui/MetricCard'
 
 interface DashboardViewProps {
   snapshot: DashboardSnapshot
@@ -13,9 +13,9 @@ export const DashboardView = ({ snapshot, onOpenRequests }: DashboardViewProps) 
   return (
     <>
       <Row gutter={[12, 12]}>
-        {snapshot.metrics.map((metric) => (
-          <Col xs={12} sm={12} lg={6} key={metric.id}>
-            <MetricCard metric={metric} />
+        {snapshot.metrics.map((metric, index) => (
+          <Col xs={24} sm={12} lg={6} key={metric.id}>
+            <MetricCard metric={metric} index={index} />
           </Col>
         ))}
       </Row>

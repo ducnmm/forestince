@@ -12,7 +12,7 @@ const profileMenuItems: MenuProps['items'] = [
   { key: 'profile', label: 'My Profile' },
   { key: 'preferences', label: 'Preferences' },
   { type: 'divider' },
-  { key: 'logout', label: 'Log Out' },
+  { key: 'logout', label: 'Log Out', danger: true },
 ]
 
 export const TopBar = ({ search, onSearchChange }: TopBarProps) => {
@@ -20,6 +20,7 @@ export const TopBar = ({ search, onSearchChange }: TopBarProps) => {
 
   return (
     <header
+      className="animate-fade-in"
       style={{
         display: 'flex',
         alignItems: 'center',
@@ -28,7 +29,7 @@ export const TopBar = ({ search, onSearchChange }: TopBarProps) => {
       }}
     >
       <Input
-        prefix={<Search size={16} strokeWidth={2} style={{ color: '#8a95ab' }} />}
+        prefix={<Search size={16} strokeWidth={2} style={{ color: 'var(--color-text-dim)' }} />}
         value={search}
         onChange={(e) => onSearchChange(e.target.value)}
         placeholder="Search facilities, users, or bookings..."
@@ -40,7 +41,7 @@ export const TopBar = ({ search, onSearchChange }: TopBarProps) => {
       <Space size="middle">
         <Button
           type="default"
-          onClick={() => navigate('/requests')}
+          onClick={() => navigate('/reports')}
         >
           View Reports
         </Button>
@@ -61,15 +62,16 @@ export const TopBar = ({ search, onSearchChange }: TopBarProps) => {
           }}
           placement="bottomRight"
         >
-          <Space style={{ cursor: 'pointer', borderLeft: '1px solid #e0e6ee', paddingLeft: 14 }}>
+          <Space style={{ cursor: 'pointer', borderLeft: '1px solid var(--color-border)', paddingLeft: 14 }}>
             <div style={{ textAlign: 'right' }}>
               <div style={{ fontSize: 15, fontWeight: 600, lineHeight: 1.3 }}>Elena Wood</div>
-              <div style={{ fontSize: 12, color: '#7b879b' }}>Super Admin</div>
+              <div style={{ fontSize: 12, color: 'var(--color-text-muted)' }}>Super Admin</div>
             </div>
             <Avatar
               size={36}
+              src="https://api.dicebear.com/9.x/avataaars/svg?seed=Elena&backgroundColor=b6e3f4"
               style={{
-                background: 'linear-gradient(160deg, #d8a763, #8f4f20)',
+                background: `linear-gradient(160deg, var(--color-avatar-start), var(--color-avatar-end))`,
                 fontWeight: 700,
                 fontSize: 11,
               }}

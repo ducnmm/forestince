@@ -3,12 +3,12 @@ import type {
   Facility,
   FacilityUsage,
   RecentBooking,
-} from '../domain/models'
+} from '@/domain/models'
 
 export const facilitiesSeed: Facility[] = [
   {
     id: 'FAC-001',
-    name: 'Old Oak Forest Trail',
+    name: 'Old Oak Trail',
     zone: 'Northern Belt',
     capacity: 120,
   },
@@ -17,7 +17,7 @@ export const facilitiesSeed: Facility[] = [
   { id: 'FAC-004', name: 'Crystal Spring', zone: 'West Ridge', capacity: 64 },
   {
     id: 'FAC-005',
-    name: 'Birch Meditation Hut',
+    name: 'Birch Hut',
     zone: 'Central Lane',
     capacity: 36,
   },

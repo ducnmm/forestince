@@ -1,3 +1,4 @@
+/* ── Visibility Helpers ────────────────────────── */
 .desktop-only {
   display: block;
 }
@@ -6,81 +7,88 @@
   display: none;
 }
 
+/* ── App Shell ────────────────────────────────── */
 .app-shell {
   width: 100%;
-  min-height: 100svh;
-  background: #f2f4f7;
+  height: 100svh;
+  background: var(--color-page);
   overflow: hidden;
 }
 
 .main-content {
-  padding: 18px 18px 20px;
+  padding: var(--space-xl) var(--space-xl) var(--space-2xl);
   display: grid;
-  gap: 14px;
+  gap: var(--space-lg);
   align-content: start;
-  background: #f2f4f7 !important;
+  background: var(--color-page) !important;
+  animation: fadeIn var(--duration-normal) var(--ease-default);
+  overflow-y: auto;
 }
 
+/* ── Error Banner ─────────────────────────────── */
 .error-banner {
-  background: #fde4e1;
+  background: var(--color-danger-bg);
   border: 1px solid #f7c8c3;
   color: #9f352e;
-  border-radius: 10px;
-  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  animation: slideUp var(--duration-normal) var(--ease-default);
 }
 
-/* ── Mobile header ─────────────────────────────── */
+/* ── Page Header ──────────────────────────────── */
+.page-header {
+  animation: slideUp var(--duration-slow) var(--ease-default) both;
+}
+
+/* ── Mobile Header ────────────────────────────── */
 .mobile-header {
-  background: #fff;
-  border: 1px solid #dfe4ea;
-  border-radius: 12px;
+  background: transparent;
   height: 48px;
-  display: grid;
-  grid-template-columns: 40px 1fr auto;
   align-items: center;
-  gap: 8px;
-  padding: 0 6px;
+  justify-content: space-between;
+  padding: 0 var(--space-xs);
 }
 
 .mini-avatar {
   width: 28px;
   height: 28px;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   display: grid;
   place-items: center;
   font-size: 9px;
   font-weight: 700;
   color: #ffffff;
-  background: linear-gradient(160deg, #d8a763, #8f4f20);
+  background: linear-gradient(160deg, var(--color-avatar-start), var(--color-avatar-end));
 }
 
-/* ── Mobile bottom nav ─────────────────────────── */
+/* ── Mobile Bottom Nav ────────────────────────── */
 .mobile-bottom-nav {
   position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 8px;
-  width: min(420px, calc(100% - 12px));
-  background: #fff;
-  border: 1px solid #d5dde8;
-  border-radius: 12px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
   display: none;
   grid-template-columns: repeat(4, 1fr);
+  padding-top: 6px;
   z-index: 30;
-  box-shadow: 0 4px 24px rgba(9, 20, 45, 0.1);
 }
 
 .mobile-bottom-nav button {
   height: 54px;
   border: 0;
   background: transparent;
-  color: #8090a8;
+  color: var(--color-text-dim);
   display: grid;
   place-items: center;
   gap: 2px;
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-default),
+              transform var(--duration-fast) var(--ease-default);
 }
 
 .mobile-bottom-nav button span {
@@ -88,27 +96,54 @@
 }
 
 .mobile-bottom-nav button.active {
-  color: #1f8b39;
+  color: var(--color-primary);
 }
 
-/* ── Ant Design overrides ──────────────────────── */
+.mobile-bottom-nav button:active {
+  transform: scale(0.92);
+}
+
+/* ── Ant Design Overrides ─────────────────────── */
 .ant-layout-sider {
   border-radius: 0 !important;
 }
 
 .ant-menu-dark .ant-menu-item-selected {
   background: rgba(18, 138, 52, 0.18) !important;
-  color: #3cd053 !important;
+  color: var(--color-sidebar-accent) !important;
 }
 
 .ant-menu-dark .ant-menu-item {
-  border-radius: 10px;
-  margin-inline: 4px !important;
+  border-radius: var(--radius-md);
+  margin-inline: var(--space-xs) !important;
+  transition: all var(--duration-fast) var(--ease-default) !important;
 }
 
-/* ── Responsive ────────────────────────────────── */
-@media (max-width: 980px) {
+/* Card hover lift effect */
+.metric-card-hover {
+  transition: transform var(--duration-normal) var(--ease-default),
+              box-shadow var(--duration-normal) var(--ease-default);
+  cursor: default;
+}
 
+.metric-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Progress bar animation */
+.ant-progress-bg {
+  transition: width 0.8s var(--ease-default) !important;
+}
+
+/* Staggered animation for dashboard cards */
+.stagger-1 { animation-delay: 0ms; }
+.stagger-2 { animation-delay: 60ms; }
+.stagger-3 { animation-delay: 120ms; }
+.stagger-4 { animation-delay: 180ms; }
+
+/* ── Responsive ───────────────────────────────── */
+@media (max-width: 980px) {
   .desktop-only {
     display: none;
   }
@@ -117,26 +152,46 @@
     display: block;
   }
 
-  /* Bottom nav must be grid, not block */
   .mobile-bottom-nav.mobile-only {
     display: grid;
   }
 
-  .main-content {
-    padding: 8px 8px 68px;
-    gap: 8px;
+  .mobile-header.mobile-only {
+    display: flex;
   }
 
-  /* Compact metric cards on mobile */
+  .main-content {
+    padding: var(--space-sm) var(--space-md) 80px;
+    gap: var(--space-sm);
+  }
+
   .ant-card .metric-card-body {
-    padding: 10px 12px 12px;
+    padding: var(--space-md) var(--space-md) var(--space-lg);
     min-height: auto;
+  }
+
+  /* Compact the Recent Bookings header on mobile */
+  .ant-card-head {
+    padding: 0 12px !important;
+    min-height: 42px !important;
+  }
+
+  .ant-card-head-title {
+    font-size: 16px !important;
   }
 }
 
-/* Metric cards: 2 columns on small screens */
 @media (max-width: 576px) {
   .ant-row {
-    row-gap: 8px !important;
+    row-gap: var(--space-sm) !important;
+  }
+
+  /* Compact metric cards on small screens */
+  .metric-card-hover .ant-card-body {
+    padding: 10px 12px 14px !important;
+  }
+
+  .metric-card-hover p:last-child {
+    font-size: 26px !important;
   }
 }

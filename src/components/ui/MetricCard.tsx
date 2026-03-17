@@ -1,9 +1,10 @@
 import { Card, Tag } from 'antd'
 import { CalendarDays, ClipboardList, Trees, UserCheck } from 'lucide-react'
-import type { DashboardMetric } from '../../domain/models'
+import type { DashboardMetric } from '@/domain/models'
 
 interface MetricCardProps {
   metric: DashboardMetric
+  index?: number
 }
 
 const iconByType = {
@@ -14,40 +15,41 @@ const iconByType = {
 } as const
 
 const toneToColor = {
-  positive: '#22923d',
-  warning: '#cb7f00',
-  neutral: '#22923d',
+  positive: 'var(--color-success)',
+  warning: 'var(--color-warning)',
+  neutral: 'var(--color-success)',
 } as const
 
 const toneToBg = {
-  positive: '#e6f3e8',
-  warning: '#fef2d3',
-  neutral: '#e6f3e8',
+  positive: 'var(--color-primary-bg)',
+  warning: 'var(--color-warning-bg)',
+  neutral: 'var(--color-primary-bg)',
 } as const
 
-export const MetricCard = ({ metric }: MetricCardProps) => {
+export const MetricCard = ({ metric, index = 0 }: MetricCardProps) => {
   const Icon = iconByType[metric.icon]
 
   return (
     <Card
       size="small"
+      className={`metric-card-hover animate-slide-up stagger-${index + 1}`}
       styles={{
-        body: { padding: '12px 12px 14px' },
+        body: { padding: '14px 16px 18px' },
       }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span
           style={{
-            width: 32,
-            height: 32,
-            borderRadius: 8,
+            width: 36,
+            height: 36,
+            borderRadius: 'var(--radius-sm)',
             display: 'grid',
             placeItems: 'center',
             background: toneToBg[metric.tone],
             color: toneToColor[metric.tone],
           }}
         >
-          <Icon size={16} strokeWidth={2.1} />
+          <Icon size={17} strokeWidth={2.1} />
         </span>
         {metric.chip && (
           <Tag
@@ -60,13 +62,15 @@ export const MetricCard = ({ metric }: MetricCardProps) => {
         )}
       </div>
 
-      <p style={{ marginTop: 10, color: '#6a7891', fontSize: 14 }}>{metric.label}</p>
+      <p style={{ marginTop: 12, color: 'var(--color-text-secondary)', fontSize: 14 }}>
+        {metric.label}
+      </p>
       <p
         style={{
           marginTop: 4,
-          fontSize: 32,
+          fontSize: 34,
           lineHeight: 1,
-          fontWeight: 700,
+          fontWeight: 800,
           letterSpacing: '-0.03em',
           color: metric.tone === 'warning' ? '#c46e06' : undefined,
         }}
