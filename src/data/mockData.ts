@@ -2,6 +2,7 @@ import type {
   BookingRequest,
   Facility,
   FacilityUsage,
+  NotificationItem,
   RecentBooking,
 } from '../domain/models'
 
@@ -164,5 +165,29 @@ export const recentBookingsSeed: RecentBooking[] = [
     employeeName: 'Thomas Muller',
     dateTime: '2026-10-23T08:30:00Z',
     status: 'cancelled',
+  },
+]
+
+export const notificationsSeed: NotificationItem[] = [
+  {
+    id: 'notif-1',
+    title: 'New booking request',
+    description: 'Silent Retreat Pod needs approval from Elena.',
+    time: '2m ago',
+    unread: true,
+  },
+  {
+    id: 'notif-2',
+    title: 'Usage spike detected',
+    description: 'Old Oak Forest Trail reached 84% utilization.',
+    time: '18m ago',
+    unread: true,
+  },
+  {
+    id: 'notif-3',
+    title: 'Report exported',
+    description: 'Weekly facility report is ready to review.',
+    time: '1h ago',
+    unread: false,
   },
 ]

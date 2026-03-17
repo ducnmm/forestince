@@ -25,29 +25,27 @@ const toneByStatus = {
   cancelled: 'cancelled',
 } as const
 
+const labelByStatus = {
+  confirmed: 'Confirmed',
+  pending: 'Pending',
+  completed: 'Completed',
+  cancelled: 'Cancelled',
+} as const
+
 const columns: ColumnsType<RecentBooking> = [
   {
     title: 'FACILITY NAME',
     dataIndex: 'facilityName',
     key: 'facility',
+    className: 'recent-bookings-col-facility',
     render: (name: string, record: RecentBooking) => {
       const Icon = iconByFacility[record.facilityId as keyof typeof iconByFacility] ?? TentTree
       return (
-        <Space>
-          <span
-            style={{
-              width: 32,
-              height: 32,
-              borderRadius: 8,
-              display: 'grid',
-              placeItems: 'center',
-              color: '#2b9440',
-              background: '#eaf5ea',
-            }}
-          >
+        <Space size={10}>
+          <span className="recent-bookings-facility-icon">
             <Icon size={15} strokeWidth={2} />
           </span>
-          <span>{name}</span>
+          <span className="recent-bookings-facility-name">{name}</span>
         </Space>
       )
     },
@@ -56,17 +54,17 @@ const columns: ColumnsType<RecentBooking> = [
     title: 'EMPLOYEE NAME',
     dataIndex: 'employeeName',
     key: 'employee',
+    className: 'recent-bookings-col-employee',
   },
   {
     title: 'DATE/TIME',
     dataIndex: 'dateTime',
     key: 'dateTime',
+    className: 'recent-bookings-col-datetime',
     render: (dt: string) => {
       const parts = formatDateAndTimeLines(dt)
       return (
-        <span style={{ color: '#66758f' }}>
-          {parts.date}, {parts.time}
-        </span>
+        <span className="recent-bookings-datetime">{parts.date}, {parts.time}</span>
       )
     },
   },
@@ -74,8 +72,9 @@ const columns: ColumnsType<RecentBooking> = [
     title: 'STATUS',
     dataIndex: 'status',
     key: 'status',
+    className: 'recent-bookings-col-status',
     render: (status: RecentBooking['status']) => (
-      <Badge tone={toneByStatus[status]}>{status.toUpperCase()}</Badge>
+      <Badge tone={toneByStatus[status]}>{labelByStatus[status]}</Badge>
     ),
   },
 ]
@@ -86,13 +85,14 @@ export const RecentBookingsPanel = ({
 }: RecentBookingsPanelProps) => {
   return (
     <Card
+      className="recent-bookings-card"
       title={<span style={{ fontSize: 20, fontWeight: 700 }}>Recent Bookings</span>}
       extra={
-        <Space>
-          <Button type="primary" onClick={onOpenRequests}>
-            + Booking
+        <Space size={12}>
+          <Button className="recent-bookings-action" type="primary" onClick={onOpenRequests}>
+            + Add Booking
           </Button>
-          <Button type="link" onClick={onOpenRequests}>
+          <Button className="recent-bookings-link" type="link" onClick={onOpenRequests}>
             View All
           </Button>
         </Space>
@@ -102,6 +102,7 @@ export const RecentBookingsPanel = ({
       {/* Desktop table */}
       <div className="desktop-only">
         <Table
+          className="recent-bookings-table"
           dataSource={bookings}
           columns={columns}
           rowKey="id"

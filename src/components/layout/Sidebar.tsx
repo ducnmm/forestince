@@ -97,6 +97,7 @@ export const Sidebar = ({ activeView, onSelectView }: SidebarProps) => {
       </div>
 
       <Menu
+        className="sidebar-menu"
         theme="dark"
         mode="inline"
         selectedKeys={[selectedKey]}
@@ -109,8 +110,11 @@ export const Sidebar = ({ activeView, onSelectView }: SidebarProps) => {
         }}
       />
 
+      <div className="sidebar-divider" />
+
       <div style={{ marginTop: 'auto', padding: '0 16px 16px', position: 'absolute', bottom: 0, left: 0, right: 0 }}>
         <Menu
+          className="sidebar-menu sidebar-menu-secondary"
           theme="dark"
           mode="inline"
           selectable={false}

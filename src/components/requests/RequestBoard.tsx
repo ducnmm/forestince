@@ -16,8 +16,9 @@ export const RequestBoard = ({ requests, busyMap, onDecision }: RequestBoardProp
       title: 'Request',
       dataIndex: 'id',
       key: 'request',
+      className: 'request-board-col-request',
       render: (id: string, record: BookingRequest) => (
-        <div>
+        <div className="request-board-request">
           <strong>{id}</strong>
           <div style={{ color: '#6f7f98', fontSize: 12 }}>{record.company}</div>
         </div>
@@ -26,8 +27,9 @@ export const RequestBoard = ({ requests, busyMap, onDecision }: RequestBoardProp
     {
       title: 'Event date',
       key: 'eventDate',
+      className: 'request-board-col-date',
       render: (_: unknown, record: BookingRequest) => (
-        <div>
+        <div className="request-board-date">
           <div>{formatDate(record.eventDate)}</div>
           <div style={{ color: '#6f7f98', fontSize: 12 }}>{record.durationHours}h slot</div>
         </div>
@@ -48,7 +50,7 @@ export const RequestBoard = ({ requests, busyMap, onDecision }: RequestBoardProp
       dataIndex: 'priority',
       key: 'priority',
       render: (priority: BookingRequest['priority']) => (
-        <Badge tone={priority}>{priority.toUpperCase()}</Badge>
+        <Badge tone={priority}>{priority === 'high' ? 'High' : 'Normal'}</Badge>
       ),
     },
     {
@@ -66,8 +68,9 @@ export const RequestBoard = ({ requests, busyMap, onDecision }: RequestBoardProp
         const busy = Boolean(busyMap[record.id])
         const disabled = busy || record.status !== 'pending'
         return (
-          <Space size={4}>
+          <Space size={6} className="request-board-decision">
             <Button
+              className="request-board-approve"
               size="small"
               type="primary"
               style={{
@@ -83,6 +86,7 @@ export const RequestBoard = ({ requests, busyMap, onDecision }: RequestBoardProp
               Approve
             </Button>
             <Button
+              className="request-board-reject"
               size="small"
               danger
               style={{
@@ -103,11 +107,13 @@ export const RequestBoard = ({ requests, busyMap, onDecision }: RequestBoardProp
 
   return (
     <Card
+      className="request-board-card"
       title="Booking Requests"
       extra={<span style={{ color: '#7b879b', fontSize: 13 }}>{requests.length} records shown</span>}
       styles={{ body: { padding: 0 } }}
     >
       <Table
+        className="request-board-table"
         dataSource={requests}
         columns={columns}
         rowKey="id"

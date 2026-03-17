@@ -30,19 +30,16 @@ export const MetricCard = ({ metric }: MetricCardProps) => {
 
   return (
     <Card
+      className="metric-card"
       size="small"
       styles={{
-        body: { padding: '12px 12px 14px' },
+        body: { padding: '18px 20px 20px' },
       }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="metric-card-top">
         <span
+          className="metric-card-icon"
           style={{
-            width: 32,
-            height: 32,
-            borderRadius: 8,
-            display: 'grid',
-            placeItems: 'center',
             background: toneToBg[metric.tone],
             color: toneToColor[metric.tone],
           }}
@@ -51,6 +48,7 @@ export const MetricCard = ({ metric }: MetricCardProps) => {
         </span>
         {metric.chip && (
           <Tag
+            className="metric-card-chip"
             bordered={false}
             color={metric.tone === 'warning' ? 'orange' : 'green'}
             style={{ fontWeight: 700, fontSize: 11 }}
@@ -60,16 +58,10 @@ export const MetricCard = ({ metric }: MetricCardProps) => {
         )}
       </div>
 
-      <p style={{ marginTop: 10, color: '#6a7891', fontSize: 14 }}>{metric.label}</p>
+      <p className="metric-card-label">{metric.label}</p>
       <p
-        style={{
-          marginTop: 4,
-          fontSize: 32,
-          lineHeight: 1,
-          fontWeight: 700,
-          letterSpacing: '-0.03em',
-          color: metric.tone === 'warning' ? '#c46e06' : undefined,
-        }}
+        className="metric-card-value"
+        style={{ color: metric.tone === 'warning' ? '#c46e06' : undefined }}
       >
         {metric.value}
       </p>

@@ -19,7 +19,7 @@ export const RequestsView = ({
   onDecision,
 }: RequestsViewProps) => {
   return (
-    <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+    <Space direction="vertical" size={18} style={{ width: '100%' }} className="requests-view">
       <RequestFilters filter={filter} onChange={onChangeFilter} />
       <RequestBoard requests={requests} busyMap={busyMap} onDecision={onDecision} />
     </Space>

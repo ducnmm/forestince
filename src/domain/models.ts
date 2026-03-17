@@ -58,6 +58,14 @@ export interface DashboardMetric {
   tone: MetricTone
 }
 
+export interface NotificationItem {
+  id: string
+  title: string
+  description: string
+  time: string
+  unread: boolean
+}
+
 export interface DashboardSnapshot {
   metrics: DashboardMetric[]
   pendingRequests: BookingRequest[]

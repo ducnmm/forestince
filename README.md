@@ -2,6 +2,17 @@
 
 Working prototype for the Taigoa assignment using a web implementation.
 
+## Tech Stack
+
+- React 19
+- TypeScript 5
+- Vite 8
+- Ant Design 6
+- React Router DOM 7
+- TanStack Query 5
+- Lucide React
+- ESLint 9
+
 ## Implemented Scope
 
 - Dashboard view
