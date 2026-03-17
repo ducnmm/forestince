@@ -1,17 +1,15 @@
-import { Tag } from 'antd'
-
-const colorMap: Record<string, string> = {
-  confirmed: 'green',
-  approved: 'green',
-  ok: 'green',
-  pending: 'orange',
-  warning: 'orange',
-  new: 'orange',
-  high: 'volcano',
-  completed: 'blue',
-  normal: 'blue',
-  cancelled: 'red',
-  rejected: 'red',
+const toneClassMap: Record<string, string> = {
+  confirmed: 'status-badge-confirmed',
+  approved: 'status-badge-approved',
+  ok: 'status-badge-ok',
+  pending: 'status-badge-pending',
+  warning: 'status-badge-warning',
+  new: 'status-badge-new',
+  high: 'status-badge-high',
+  completed: 'status-badge-completed',
+  normal: 'status-badge-normal',
+  cancelled: 'status-badge-cancelled',
+  rejected: 'status-badge-rejected',
 }
 
 interface BadgeProps {
@@ -31,9 +29,5 @@ interface BadgeProps {
 }
 
 export const Badge = ({ tone, children }: BadgeProps) => {
-  return (
-    <Tag color={colorMap[tone] ?? 'default'} bordered={false}>
-      {children}
-    </Tag>
-  )
+  return <span className={`status-badge ${toneClassMap[tone] ?? ''}`}>{children}</span>
 }

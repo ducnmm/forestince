@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import { Layout, Button, Typography, Space, App as AntApp, message } from 'antd'
-import { BarChart3, Bell, BookOpenCheck, LayoutGrid, Menu as MenuIcon, Users } from 'lucide-react'
+import { Layout, Button, Typography, App as AntApp, message } from 'antd'
+import { BarChart3, BookOpenCheck, LayoutGrid, Users } from 'lucide-react'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { DashboardView } from './components/dashboard/DashboardView'
 import { Sidebar } from './components/layout/Sidebar'
@@ -10,7 +10,6 @@ import { useForestinceData } from './hooks/useForestinceData'
 import './App.css'
 
 const { Content } = Layout
-const { Text } = Typography
 
 const pathByView = {
   dashboard: '/',
@@ -62,16 +61,7 @@ function App() {
                 element={
                   <>
                     {/* Mobile header */}
-                    <header className="mobile-header mobile-only">
-                      <Button type="text" size="small" icon={<MenuIcon size={18} strokeWidth={2.2} />} />
-                      <Text strong style={{ color: '#1f8b39', textAlign: 'center' }}>Forestince</Text>
-                      <Space>
-                        <Button type="text" size="small" icon={<Bell size={17} strokeWidth={2.1} />} onClick={() => message.info('No new notifications')} />
-                        <span className="mini-avatar">EW</span>
-                      </Space>
-                    </header>
-
-                    <div className="desktop-only">
+                    <div>
                       <TopBar search={search} onSearchChange={setSearch} />
                     </div>
 
@@ -95,16 +85,17 @@ function App() {
               <Route
                 path="/requests"
                 element={
-                  <div style={{ display: 'grid', gap: 12 }}>
-                    <div>
+                  <div className="requests-page">
+                    <div className="requests-page-header">
                       <Button
+                        className="requests-back-link"
                         type="link"
                         onClick={() => goToView('dashboard')}
                         style={{ padding: 0, fontWeight: 700 }}
                       >
                         ← Back to Dashboard
                       </Button>
-                      <Typography.Title level={3} style={{ margin: '6px 0 0' }}>
+                      <Typography.Title level={3} className="requests-page-title" style={{ margin: '6px 0 0' }}>
                         Pending Booking Requests
                       </Typography.Title>
                     </div>
