@@ -1,0 +1,142 @@
+.desktop-only {
+  display: block;
+}
+
+.mobile-only {
+  display: none;
+}
+
+.app-shell {
+  width: 100%;
+  min-height: 100svh;
+  background: #f2f4f7;
+  overflow: hidden;
+}
+
+.main-content {
+  padding: 18px 18px 20px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  background: #f2f4f7 !important;
+}
+
+.error-banner {
+  background: #fde4e1;
+  border: 1px solid #f7c8c3;
+  color: #9f352e;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+/* ── Mobile header ─────────────────────────────── */
+.mobile-header {
+  background: #fff;
+  border: 1px solid #dfe4ea;
+  border-radius: 12px;
+  height: 48px;
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px;
+}
+
+.mini-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(160deg, #d8a763, #8f4f20);
+}
+
+/* ── Mobile bottom nav ─────────────────────────── */
+.mobile-bottom-nav {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 8px;
+  width: min(420px, calc(100% - 12px));
+  background: #fff;
+  border: 1px solid #d5dde8;
+  border-radius: 12px;
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  z-index: 30;
+  box-shadow: 0 4px 24px rgba(9, 20, 45, 0.1);
+}
+
+.mobile-bottom-nav button {
+  height: 54px;
+  border: 0;
+  background: transparent;
+  color: #8090a8;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mobile-bottom-nav button span {
+  font-size: 10px;
+}
+
+.mobile-bottom-nav button.active {
+  color: #1f8b39;
+}
+
+/* ── Ant Design overrides ──────────────────────── */
+.ant-layout-sider {
+  border-radius: 0 !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected {
+  background: rgba(18, 138, 52, 0.18) !important;
+  color: #3cd053 !important;
+}
+
+.ant-menu-dark .ant-menu-item {
+  border-radius: 10px;
+  margin-inline: 4px !important;
+}
+
+/* ── Responsive ────────────────────────────────── */
+@media (max-width: 980px) {
+
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-only {
+    display: block;
+  }
+
+  /* Bottom nav must be grid, not block */
+  .mobile-bottom-nav.mobile-only {
+    display: grid;
+  }
+
+  .main-content {
+    padding: 8px 8px 68px;
+    gap: 8px;
+  }
+
+  /* Compact metric cards on mobile */
+  .ant-card .metric-card-body {
+    padding: 10px 12px 12px;
+    min-height: auto;
+  }
+}
+
+/* Metric cards: 2 columns on small screens */
+@media (max-width: 576px) {
+  .ant-row {
+    row-gap: 8px !important;
+  }
+}
